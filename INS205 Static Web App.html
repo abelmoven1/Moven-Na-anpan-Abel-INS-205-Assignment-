@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moven Na'anpan Abel - INS205 Static Web Application</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 30px 40px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1d6fa5;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #1d6fa5;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: #222;
+            margin-top: 25px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        section {
+            margin-bottom: 20px;
+        }
+
+        #send-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            background-color: #1d6fa5; /* fallback, overridden by script */
+        }
+
+        #send-btn:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>My New Static Web Application</h1>
+        <p>This new static page was built by Moven Na'anpan Abel for deployment.</p>
+
+        <section id="about-me">
+            <h2>About Me</h2>
+            <p>
+                My name is Moven Na'anpan Abel, a 200 Level student in the
+                Department of Computer Science with matriculation number
+                UJ/2024/NS/0365. I'm interested in web technologies, and I enjoy
+                exploring how the things I learn in class can be applied to
+                real-world projects.
+            </p>
+        </section>
+
+        <section id="about-page">
+            <h2>About This Page</h2>
+            <p>
+                This application is a static web page created as part of an
+                assignment for the course INS205. It demonstrates the use of
+                semantic HTML5 elements, basic CSS styling, and a small
+                JavaScript snippet for dynamic styling based on personal data.
+            </p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>For enquiries send me an email and I will get back to you ASAP :)</p>
+            <a id="send-btn" href="mailto:2024ns0365@unijos.edu.ng">Send Email</a>
+        </section>
+    </div>
+
+    <script>
+        /* -------------------------------------------------------
+           Matric-number → button colour
+           Replace the matric value below with your own number.
+           ------------------------------------------------------- */
+        const matric = "UJ/2024/NS/0365"; // <-- CHANGE THIS TO YOUR MAT. NO.
+
+	/* CHANGE NOTHING BEYOND THIS POINT - CHANGE NOTHING BEYOND THIS POINT */ 
+
+        function hashString(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+            }
+            return hash;
+        }
+
+        // Normalise input
+        const normalised = matric.trim().toUpperCase();
+
+        // Map the hash to a hue value between 0 and 359 degrees
+        const hue = hashString(normalised) % 360;
+
+        // Build an HSL colour: fixed saturation & lightness, varying hue
+        const buttonColour = `hsl(${hue}, 65%, 45%)`;
+
+        // Apply the colour to the Send Email button
+        document.getElementById("send-btn").style.background = buttonColour;
+    </script>
+
+</body>
+</html>
